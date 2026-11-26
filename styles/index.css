@@ -1,0 +1,144 @@
+/* Tokens da skill seminario-ufabc (SKILL.md §1) */
+:root {
+  --ufabc-verde: #0B5A3A;
+  --ufabc-verde-escuro: #06341F;
+  --ufabc-amarelo: #F9C80E;
+  --ufabc-amarelo-suave: #F6DE86;
+
+  --creme: #F8F5EA;
+  --creme-card: #EEE8D8;
+  --linha: #DDD6C4;
+  --tinta: #1C1F1D;
+  --tinta-suave: #55605A;
+  --papel: #FBF9F1;
+
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
+  --f-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --margem-x: 96px;
+  --margem-y: 80px;
+}
+
+/* Base: sobrescreve o tema default */
+.slidev-layout.u {
+  position: relative;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--creme);
+  color: var(--tinta);
+  font-family: var(--f-sans);
+  font-size: 31px;
+  line-height: 1.45;
+}
+
+.slidev-layout.u h1,
+.slidev-layout.u h2,
+.slidev-layout.u h3 {
+  font-family: var(--f-serif);
+  font-weight: 700;
+  color: inherit;
+  margin: 0;
+  letter-spacing: -0.005em;
+}
+.slidev-layout.u h1 { font-size: 80px; line-height: 1.1; }
+.slidev-layout.u h2 { font-size: 64px; line-height: 1.15; }
+.slidev-layout.u h3 { font-size: 44px; line-height: 1.15; font-weight: 600; }
+.slidev-layout.u p { margin: 0; opacity: 1; line-height: 1.45; }
+.slidev-layout.u h1, .slidev-layout.u h2, .slidev-layout.u h3,
+.u blockquote { font-variant-numeric: lining-nums; }
+
+/* Área útil com margens padrão */
+.u .area {
+  position: absolute;
+  inset: var(--margem-y) var(--margem-x) 120px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Eyebrow */
+.u .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ufabc-verde);
+  margin-bottom: 40px;
+}
+
+/* Filete curto */
+.u .filete {
+  width: 96px;
+  height: 6px;
+  background: var(--ufabc-verde);
+}
+
+/* Bullets quadrados */
+.slidev-layout.u ul,
+.slidev-layout.u ol { list-style: none; padding: 0 !important; margin: 0 !important; }
+.slidev-layout.u ul li {
+  position: relative;
+  padding-left: 36px;
+  margin: 0 0 14px;
+}
+.slidev-layout.u ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 12px;
+  height: 12px;
+  background: var(--ufabc-verde);
+}
+
+/* Lista numerada estilo agenda: 1.0, 2.0 ... */
+.u .lista-num ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: item;
+}
+.u .lista-num ol li {
+  counter-increment: item;
+  display: flex;
+  align-items: baseline;
+  gap: 48px;
+  padding: 30px 0;
+  border-bottom: 2px solid var(--linha);
+  font-weight: 600;
+  font-size: 32px;
+}
+.u .lista-num ol li::before {
+  content: counter(item) '.0';
+  font-family: var(--f-mono);
+  font-weight: 400;
+  color: var(--ufabc-verde);
+  min-width: 64px;
+}
+
+/* Espaço reservado (foto / gráfico) */
+.u .placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--creme-card);
+  color: var(--tinta-suave);
+  font-family: var(--f-mono);
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 2px dashed var(--linha);
+}
+
+/* Variantes de fundo */
+.u.escuro { background: var(--tinta); color: var(--papel); }
+.u.escuro .eyebrow { color: var(--ufabc-amarelo-suave); }
+.u.escuro .filete { background: var(--ufabc-amarelo-suave); }
+
+.u.verde { background: var(--ufabc-verde); color: var(--papel); }
+.u.verde .eyebrow { color: var(--papel); }
+.u.verde .filete { background: var(--papel); }
